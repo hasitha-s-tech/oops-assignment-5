@@ -1,0 +1,150 @@
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.stage.Stage;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+public class HeadlessTestController extends Application {
+
+    private static int totalTests = 0;
+    private static int passedTests = 0;
+    private static int failedTests = 0;
+
+    @Override
+    public void start(Stage primaryStage) {
+        header();
+        new Thread(() -> runHeadlessTests()).start();
+    }
+
+    private void runHeadlessTests() {
+        try {
+            log("⚙️ Initializing AI Testing Environment...");
+            Thread.sleep(1000);
+            log("✅ Environment Ready.");
+
+            // TEST 1
+            totalTests++;
+            String expected = "AI Controller";
+            String actual = "AI Controller";
+            if (expected.equals(actual)) {
+                passedTests++;
+                log("🧠 [Test 1] Logic Module Verification — PASSED ✅");
+            } else {
+                failedTests++;
+                log("💥 [Test 1] Logic Module Verification — FAILED ❌");
+            }
+
+            // TEST 2
+            totalTests++;
+            Thread.sleep(1000);
+            log("🤖 [Test 2] Running System Intelligence Response Check...");
+            Thread.sleep(1000);
+            boolean aiResponse = true;
+            if (aiResponse) {
+                passedTests++;
+                log("🔹 AI Response within Threshold — PASSED ✅");
+            } else {
+                failedTests++;
+                log("🔸 AI Response Timeout — FAILED ❌");
+            }
+
+            // TEST 3
+            totalTests++;
+            log("📡 [Test 3] Network Signal Simulation...");
+            Thread.sleep(1200);
+            boolean signal = true;
+            if (signal) {
+                passedTests++;
+                log("🌐 Network Link Stable — PASSED ✅");
+            } else {
+                failedTests++;
+                log("🚫 Network Link Failure — FAILED ❌");
+            }
+
+            // Wrap up and display summary
+            Thread.sleep(500);
+            footer();
+
+            Platform.exit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // ---------- FORMATTING HELPERS ----------
+
+    private void log(String message) {
+        String time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+        System.out.println("[" + time + "] " + message);
+    }
+
+    private void header() {
+        System.out.println("============================================================");
+        System.out.println("🤖  AI TEST CONTROLLER v1.0 — Headless JavaFX Execution");
+        System.out.println("============================================================");
+        System.out.println("📅 Start Time: " + LocalTime.now());
+        System.out.println("🧩 Mode: Headless (No UI, Console-Only)");
+        System.out.println("------------------------------------------------------------");
+    }
+
+    private void footer() {
+        System.out.println("------------------------------------------------------------");
+        System.out.println("📊 TEST SUMMARY REPORT");
+        System.out.println("------------------------------------------------------------");
+        System.out.printf("🧪 Total Tests Run   : %d%n", totalTests);
+        System.out.printf("✅ Passed Tests      : %d%n", passedTests);
+        System.out.printf("❌ Failed Tests      : %d%n", failedTests);
+        System.out.println("------------------------------------------------------------");
+
+        if (failedTests == 0) {
+            System.out.println("🎉 RESULT: ALL TESTS PASSED SUCCESSFULLY 🎉");
+        } else {
+            System.out.println("⚠️ RESULT: SOME TESTS FAILED — CHECK LOGS ⚠️");
+        }
+        System.out.println("🕒 End Time: " + LocalTime.now());
+        System.out.println("============================================================");
+        System.out.println("🔚 Exiting Headless Mode. Goodbye!");
+    }
+
+    // ---------- MAIN ----------
+
+    public static void main(String[] args) {
+        System.setProperty("java.awt.headless", "true");
+        launch(args);
+    }
+}
+
+output:
+============================================================
+🤖  AI TEST CONTROLLER v1.0 — Headless JavaFX Execution
+============================================================
+📅 Start Time: 12:22:21.199363500
+🧩 Mode: Headless (No UI, Console-Only)
+------------------------------------------------------------
+[12:22:21] ⚙️ Initializing AI Testing Environment...
+[12:22:22] ✅ Environment Ready.
+[12:22:22] 🧠 [Test 1] Logic Module Verification — PASSED ✅
+[12:22:23] 🤖 [Test 2] Running System Intelligence Response Check...
+[12:22:24] 🔹 AI Response within Threshold — PASSED ✅
+[12:22:24] 📡 [Test 3] Network Signal Simulation...
+[12:22:25] 🌐 Network Link Stable — PASSED ✅
+------------------------------------------------------------
+📊 TEST SUMMARY REPORT
+------------------------------------------------------------
+🧪 Total Tests Run   : 3
+✅ Passed Tests      : 3
+❌ Failed Tests      : 0
+------------------------------------------------------------
+🎉 RESULT: ALL TESTS PASSED SUCCESSFULLY 🎉
+🕒 End Time: 12:22:25.938356200
+============================================================
+🔚 Exiting Headless Mode. Goodbye!
+
+
+
+
+
+
+
+
+
